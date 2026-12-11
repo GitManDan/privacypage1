@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile privacy</title>
+<style>
+  :root { --bg: #ffffff; --fg: #000000; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #000000; --fg: #ffffff; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 0 16px;
+  }
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 0 32px;
+  }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+  h2 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    margin-bottom: 8px;
+  }
+  p { font-size: 15px; line-height: 1.4; }
+  .small { font-size: 12.5px; line-height: 1.4; }
+  a { color: var(--fg); text-decoration: underline; }
+  section { padding: 24px 0; border-top: 1px solid var(--fg); }
+  .intro { margin-bottom: 24px; }
+
+  /* Bordered setting row with a switch */
+  .setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--fg);
+    border-radius: 12px;
+    padding: 20px 16px;
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+  .switch { position: relative; width: 40px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--bg);
+    border: 1.5px solid var(--fg);
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 16px; height: 16px;
+    left: 2.5px; top: 2.5px;
+    background: var(--fg);
+    border-radius: 50%;
+    transition: transform .2s, background .2s;
+  }
+  .switch input:checked + .slider { background: var(--fg); }
+  .switch input:checked + .slider::before { background: var(--bg); transform: translateX(16px); }
+
+  /* Checkbox options */
+  .option {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    column-gap: 12px;
+    margin-top: 20px;
+  }
+  .option input {
+    appearance: none;
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--fg);
+    border-radius: 4px;
+    background: var(--bg);
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    margin-top: 1px;
+  }
+  .option input::after {
+    content: "";
+    width: 9px; height: 5px;
+    border-left: 2px solid var(--bg);
+    border-bottom: 2px solid var(--bg);
+    transform: rotate(-45deg) translate(1px, -1px);
+    opacity: 0;
+  }
+  .option input:checked { background: var(--fg); }
+  .option input:checked::after { opacity: 1; }
+  .option label {
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .option .small { grid-column: 2; margin-top: 4px; }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--fg);
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+
+  .notice {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    column-gap: 12px;
+    border: 1px solid var(--fg);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 24px;
+  }
+  .notice svg { margin-top: 2px; }
+  .notice strong { display: block; font-size: 14px; margin-bottom: 4px; }
+  .notice a { font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+  .button {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--fg);
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--bg);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .button:hover { background: var(--bg); color: var(--fg); }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+</style>
+</head>
+<body>
+  <main>
+    <h1>Profile privacy</h1>
+
+    <div class="setting">
+      <label for="privateToggle">Private profile</label>
+      <label class="switch">
+        <input type="checkbox" id="privateToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <p class="small">When your profile is public, your posts can be seen by anyone, on or off Social Media, even if they don’t have a Social Media profile.</p>
+    <p class="small" style="margin-top:14px">When your profile is private, only the followers you approve can see what you share, including your photos or videos on hashtag and location pages, and your followers and following lists. Certain info on your profile, like your profile picture and username, is visible to everyone on and off Social Media. <a href="#">Learn more</a></p>
+  </main>
+</body>
+</html>
